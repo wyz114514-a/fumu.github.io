@@ -1,0 +1,311 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --qianjin: #2ecc71;
+    --hamasaki: #3498db;
+    --partner1: #e74c3c;
+    --partner2: #9b59b6;
+    --dark: #2c3e50;
+    --light: #f8fafc;
+    --gray: #95a5a6;
+}
+
+body {
+    font-family: 'Noto Sans SC', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    overflow-x: hidden;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    padding: 40px 0;
+    color: white;
+}
+
+header h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    text-shadow: 0 3px 10px rgba(0,0,0,0.3);
+}
+
+header p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto;
+    opacity: 0.9;
+}
+
+/* 导航选项卡 */
+.tabs {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0 50px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.tab {
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    min-width: 200px;
+    text-align: center;
+    position: relative;
+}
+
+.tab:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-3px);
+}
+
+.tab.active {
+    background: white;
+    color: var(--dark);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    border-color: white;
+}
+
+.tab-qianjin.active { color: var(--qianjin); }
+.tab-hamasaki.active { color: var(--hamasaki); }
+.tab-partner1.active { color: var(--partner1); }
+.tab-partner2.active { color: var(--partner2); }
+
+/* 内容区域 */
+.content-section {
+    display: none;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.content-section.active {
+    display: block;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid;
+    color: white;
+    flex-wrap: wrap;
+}
+
+.section-title h2 {
+    font-size: 2.5rem;
+    margin-right: 15px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.section-title i {
+    font-size: 2rem;
+    margin-right: 15px;
+    background: rgba(255, 255, 255, 0.2);
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.qianjin-section .section-title { border-color: var(--qianjin); }
+.qianjin-section .section-title i { background: var(--qianjin); }
+
+.hamasaki-section .section-title { border-color: var(--hamasaki); }
+.hamasaki-section .section-title i { background: var(--hamasaki); }
+
+.partner1-section .section-title { border-color: var(--partner1); }
+.partner1-section .section-title i { background: var(--partner1); }
+
+.partner2-section .section-title { border-color: var(--partner2); }
+.partner2-section .section-title i { background: var(--partner2); }
+
+/* 卡片网格 */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+.card-image {
+    height: 200px;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.card:hover .card-image img {
+    transform: scale(1.05);
+}
+
+.card-tag {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 2;
+}
+
+.qianjin-section .card-tag { background: var(--qianjin); }
+.hamasaki-section .card-tag { background: var(--hamasaki); }
+.partner1-section .card-tag { background: var(--partner1); }
+.partner2-section .card-tag { background: var(--partner2); }
+
+.card-content {
+    padding: 25px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    color: var(--dark);
+}
+
+.card p {
+    color: var(--gray);
+    margin-bottom: 20px;
+    line-height: 1.7;
+    flex-grow: 1;
+}
+
+.card-link {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.qianjin-section .card-link {
+    background: var(--qianjin);
+    color: white;
+}
+
+.hamasaki-section .card-link {
+    background: var(--hamasaki);
+    color: white;
+}
+
+.partner1-section .card-link {
+    background: var(--partner1);
+    color: white;
+}
+
+.partner2-section .card-link {
+    background: var(--partner2);
+    color: white;
+}
+
+.card-link:hover {
+    opacity: 0.9;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.card-link i {
+    margin-right: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 40px 0;
+    margin-top: 60px;
+    color: rgba(255,255,255,0.7);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    header h1 {
+        font-size: 2.5rem;
+    }
+    
+    .tab {
+        padding: 12px 25px;
+        font-size: 1rem;
+        min-width: 150px;
+    }
+    
+    .section-title h2 {
+        font-size: 2rem;
+    }
+    
+    .section-title {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .section-title i {
+        margin-bottom: 10px;
+    }
+}
